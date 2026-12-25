@@ -1,0 +1,59 @@
+
+flowchart TB
+
+    subgraph USERS["External Users"]
+        S["Student"]
+        A["Administrator"]
+        F["Authorized Faculty"]
+    end
+
+    subgraph APP["EduSecure Application"]
+        SL["Student Login Portal"]
+        AL["Admin Login Portal"]
+        FL["Faculty Portal"]
+
+        AUTH["Authentication Service"]
+        RBAC["Authorization / RBAC"]
+        API["Secure Backend API"]
+
+        PROFILE["Student Profile Management"]
+        FEE["Fee Management"]
+        MARKS["Marks Management"]
+    end
+
+    subgraph EXTERNAL["External Services"]
+        PG["Payment Gateway"]
+    end
+
+    subgraph DATA["Protected Data Layer"]
+        DB[("College Database")]
+        AUDIT["Protected Audit Logs"]
+        BACKUP["Encrypted Backups"]
+    end
+
+    S --> SL
+    A --> AL
+    F --> FL
+
+    SL --> AUTH
+    AL --> AUTH
+    FL --> AUTH
+
+    AUTH --> RBAC
+    RBAC --> API
+
+    API --> PROFILE
+    API --> FEE
+    API --> MARKS
+
+    FEE <--> PG
+
+    PROFILE --> DB
+    FEE --> DB
+    MARKS --> DB
+
+    API --> AUDIT
+    DB --> BACKUP
+
+    MON["Security Monitoring"]
+    AUDIT --> MON
